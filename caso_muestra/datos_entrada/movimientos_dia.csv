@@ -1,0 +1,5 @@
+fecha,tipo,sku,cantidad,observacion
+2026-12-12,VENTA,INS-01,16.5,Lote manana
+2026-12-12,VENTA,INS-02,1.0,Lote manana
+2026-12-12,MERMA,INS-03,15,Humedad deposito
+2026-12-12,VENTA,INS-99,2,Codigo no registrado

@@ -1,0 +1,4 @@
+sku,producto,stock_inicial,variacion_neta,stock_final,stock_minimo,estado,costo_reposicion_sugerida
+INS-01,Harina 000,25.0,-16.5,8.5,10.0,REPONER,1425.00
+INS-02,Grasa refinada,4.5,-1.0,3.5,5.0,REPONER,3150.00
+INS-03,Cajas carton x12,40.0,-15.0,25.0,30.0,REPONER,1600.00

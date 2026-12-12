@@ -1,0 +1,99 @@
+/* Portafolio operativo: mobile-first, tema oscuro sobrio, sin recursos externos. */
+:root{
+  --fondo:#0f1218; --superficie:#171b24; --borde:#2b3240;
+  --texto:#eceff4; --suave:#b4bcc9; --acento:#5eead4; --acento-texto:#0b1210;
+  --pendiente-fondo:#3b2f0a; --pendiente:#fcd34d;
+  --alerta-fondo:#3a1f24; --alerta:#fecaca;
+  --fuente:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:1rem/1.6 var(--fuente)}
+h1,h2,h3,h4,p,li{overflow-wrap:anywhere}
+h1{font-size:clamp(1.75rem,5vw,2.75rem);line-height:1.15;margin:.5rem 0 1rem}
+h2{font-size:clamp(1.4rem,3.5vw,1.9rem);margin:0 0 1.25rem}
+h3{font-size:1.1rem;margin:0 0 .5rem}
+h4{font-size:1rem;margin:1.25rem 0 .25rem;color:var(--suave)}
+a{color:var(--acento)}
+code,pre{font-family:var(--mono);font-size:.9em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.contenedor{width:100%;max-width:64rem;margin:0 auto;padding:0 1rem}
+section{padding:3rem 0;border-top:1px solid var(--borde)}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:20}
+.saltar:focus{left:0}
+
+/* Cabecera y navegación */
+.cabecera{position:sticky;top:0;z-index:10;background:rgba(15,18,24,.96);border-bottom:1px solid var(--borde)}
+.cabecera-interna{display:flex;flex-direction:column;gap:.25rem;padding-top:.5rem;padding-bottom:.5rem}
+.marca{font-weight:700;color:var(--texto);text-decoration:none}
+.nav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:thin}
+.nav a{flex:none;padding:.35rem .7rem;border-radius:6px;color:var(--suave);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.nav a.activo{background:var(--superficie);color:var(--acento)}
+@media (min-width:48rem){.cabecera-interna{flex-direction:row;align-items:center;justify-content:space-between}}
+
+/* Hero */
+.hero{border-top:0;padding-top:3.5rem}
+.etiqueta{color:var(--acento);font-family:var(--mono);font-size:.85rem;margin:0}
+.bajada{color:var(--suave);max-width:42rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
+.boton{display:inline-block;border:1px solid var(--acento);background:var(--acento);color:var(--acento-texto);padding:.6rem 1.1rem;border-radius:8px;font:600 1rem var(--fuente);text-decoration:none;cursor:pointer}
+.boton-secundario{background:transparent;color:var(--acento)}
+.puntos{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.puntos li{background:var(--superficie);border:1px solid var(--borde);border-radius:8px;padding:.75rem 1rem}
+@media (min-width:48rem){.puntos{grid-template-columns:repeat(3,1fr)}}
+
+/* Tarjetas */
+.tarjetas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:1rem 1.1rem}
+.tarjeta p{margin:.25rem 0;color:var(--suave)}
+.tarjeta h4{margin-top:0;color:var(--texto)}
+.numero{font-family:var(--mono);font-size:.8rem;color:var(--acento)!important}
+.tarifa{margin-top:.75rem!important}
+
+/* Marcadores pendientes */
+.pendiente{background:var(--pendiente-fondo);color:var(--pendiente);border:1px dashed var(--pendiente);border-radius:4px;padding:0 .35rem;font-family:var(--mono);font-size:.9em}
+
+/* Casos */
+.pestanas{display:none;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.js .pestanas{display:flex}
+.pestana{background:var(--superficie);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:.55rem 1rem;font:600 .95rem var(--fuente);cursor:pointer}
+.pestana[aria-selected="true"]{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.panel[hidden]{display:none}
+.panel+.panel{margin-top:2.5rem}
+.insignia{display:inline-block;border:1px solid var(--acento);color:var(--acento);border-radius:999px;padding:0 .6rem;font-size:.8rem;margin-right:.4rem}
+.insignia-simulado{border-color:var(--pendiente);color:var(--pendiente);background:var(--pendiente-fondo);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tabla-scroll{overflow-x:auto;border:1px solid var(--borde);border-radius:8px;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th,td{padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--borde);white-space:nowrap}
+th{background:var(--superficie);color:var(--suave);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right}
+.fila-alerta td{background:var(--alerta-fondo);color:var(--alerta)}
+.reponer{color:var(--pendiente);font-weight:700}
+tfoot th{color:var(--texto);border-bottom:0}
+.advertencia{background:var(--alerta-fondo);color:var(--alerta);border-radius:8px;padding:.6rem .9rem}
+.nota{color:var(--suave);font-size:.95rem}
+
+/* Proceso */
+.pasos{counter-reset:paso;list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.pasos li{counter-increment:paso;background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:1rem 1.1rem}
+.pasos li::before{content:counter(paso);display:block;font-family:var(--mono);color:var(--acento);margin-bottom:.25rem}
+.pasos p{margin:0;color:var(--suave)}
+
+/* Contacto */
+.contacto-datos{margin:1rem 0}
+.boton-copiar{background:transparent;color:var(--acento);border:1px solid var(--borde);border-radius:6px;padding:.2rem .6rem;font:inherit;font-size:.85rem;cursor:pointer;margin-left:.4rem}
+.plantilla{background:var(--superficie);border:1px solid var(--borde);border-radius:8px;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.aviso{min-height:1.6em;color:var(--acento);margin:.5rem 0 0}
+.pie{border-top:1px solid var(--borde);padding:1.5rem 0;color:var(--suave);font-size:.9rem}
+.pie p{margin:0}
+
+/* Selector de idioma (oculto sin JS, igual que las pestanas) */
+.cabecera-fila{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.idioma{display:none;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.js .idioma{display:flex}
+.idioma button{background:transparent;color:var(--suave);border:0;padding:.25rem .7rem;font:600 .85rem var(--fuente);cursor:pointer}
+.idioma button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}

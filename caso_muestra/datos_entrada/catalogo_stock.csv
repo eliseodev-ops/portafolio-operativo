@@ -1,0 +1,4 @@
+sku,producto,unidad,stock_actual,stock_minimo,costo_unitario
+INS-01,Harina 000,kg,25.0,10.0,950.00
+INS-02,Grasa refinada,kg,4.5,5.0,2100.00
+INS-03,Cajas carton x12,unidad,40,30,320.00
